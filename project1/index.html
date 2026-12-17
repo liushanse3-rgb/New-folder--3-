@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitalVibe — Premium Digital Assets, UI Kits & 3D Packs</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* --- RESET & VARIABLES --- */
+:root {
+    --bg-dark: #0a0c14;
+    --bg-card-dark: #0e1220;
+    --bg-light: #ffffff;
+    --bg-card-light: #f8fafc;
+    
+    --primary-purple: #7C3AED;
+    --primary-glow: rgba(124, 58, 237, 0.4);
+    --accent-blue: #3B82F6;
+    --accent-cyan: #06B6D4;
+    
+    --text-primary: #ffffff;
+    --text-muted: #94A3B8;
+    --text-dark-primary: #0F172A;
+    --text-dark-muted: #64748B;
+    
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-light: #E2E8F0;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --max-width: 1200px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- UTILITY CLASSES --- */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-dark-primary);
+}
+
+.section-desc {
+    color: var(--text-dark-muted);
+    font-size: 1.05rem;
+    margin-top: 8px;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-purple {
+    background-color: var(--primary-purple);
+    color: #ffffff;
+    box-shadow: 0 4px 14px var(--primary-glow);
+}
+
+.btn-purple:hover {
+    transform: translateY(-2px);
+    background-color: #6D28D9;
+}
+
+.btn-primary {
+    background-color: var(--primary-purple);
+    color: #ffffff;
+}
+
+.btn-glow {
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+}
+
+.btn-glow:hover {
+    box-shadow: 0 0 22px rgba(124, 58, 237, 0.6);
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #ffffff;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    background-color: rgba(10, 12, 20, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 16px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+}
+
+.logo-icon {
+    background: linear-gradient(135deg, var(--primary-purple), var(--accent-blue));
+    color: #ffffff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.logo-text span {
+    color: var(--accent-blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+    padding: 90px 0;
+    background: radial-gradient(circle at 75% 30%, rgba(124, 58, 237, 0.15), transparent 50%),
+                radial-gradient(circle at 25% 80%, rgba(59, 130, 246, 0.1), transparent 50%);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #ffffff, #e2e8f0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+    max-width: 520px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    margin-bottom: 28px;
+    max-width: 480px;
+}
+
+.search-icon {
+    color: var(--text-muted);
+    margin-right: 12px;
+    width: 20px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 0.95rem;
+    width: 100%;
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: #64748B;
+}
+
+.hero-ctas {
+    display: flex;
+    gap: 16px;
+}
+
+/* HERO VISUAL (3D Mockups) */
+.hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-card-display {
+    width: 100%;
+    height: 380px;
+    position: relative;
+    perspective: 1200px;
+}
+
+.floating-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform: rotateX(15deg) rotateY(-10deg);
+    transform-style: preserve-3d;
+}
+
+.badge {
+    position: absolute;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border-radius: 100px;
+    padding: 8px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+}
+
+.badge-assets {
+    top: 10%;
+    right: 5%;
+}
+
+.badge-rating {
+    bottom: 12%;
+    right: 10%;
+    border-color: rgba(234, 179, 8, 0.4);
+}
+
+.badge-num {
+    font-weight: 800;
+    color: var(--accent-cyan);
+    font-size: 0.95rem;
+}
+
+.badge-lbl {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.badge-stars {
+    color: #EAB308;
+    font-size: 0.8rem;
+}
+
+.main-box {
+    position: absolute;
+    width: 180px;
+    height: 220px;
+    background: linear-gradient(145deg, #7C3AED, #3B82F6);
+    border-radius: var(--radius-lg);
+    top: 15%;
+    left: 25%;
+    box-shadow: 0 30px 60px rgba(124, 58, 237, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tag-3d {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+.laptop-card {
+    position: absolute;
+    width: 200px;
+    height: 130px;
+    background: #1E293B;
+    border-radius: var(--radius-sm);
+    bottom: 5%;
+    right: 15%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.ui-preview-card {
+    position: absolute;
+    width: 120px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(6, 182, 212, 0.8));
+    border-radius: var(--radius-sm);
+    top: 5%;
+    left: 10%;
+    transform: translateZ(30px);
+}
+
+.tool-preview-card {
+    position: absolute;
+    width: 130px;
+    height: 90px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    bottom: 25%;
+    left: 5%;
+}
+
+/* --- PARTNERS --- */
+.partners-section {
+    padding: 32px 0;
+    background: #0d111d;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.partners-title {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+}
+
+.partners-logos {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.partner-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 700;
+    opacity: 0.7;
+    transition: var(--transition);
+}
+
+.partner-logo i {
+    width: 18px;
+    height: 18px;
+}
+
+.partner-logo:hover {
+    opacity: 1;
+    color: #ffffff;
+}
+
+/* --- WHITE SECTION WRAPPER FOR CATEGORIES & PRODUCTS --- */
+.categories-section, .trending-section, .pricing-section, .reviews-section {
+    background-color: var(--bg-light);
+    color: var(--text-dark-primary);
+}
+
+/* --- CATEGORIES --- */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.category-card {
+    background: var(--bg-card-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    border-color: var(--primary-purple);
+}
+
+.cat-preview {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.cat-ui { background: #EEF2FF; }
+.cat-3d { background: #F5F3FF; }
+.cat-social { background: #ECFDF5; }
+.cat-fonts { background: #FFFBEB; }
+
+.cat-info {
+    padding: 16px;
+    text-align: center;
+    border-top: 1px solid var(--border-light);
+}
+
+.cat-info h3 {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.phone-mock {
+    width: 50px;
+    height: 90px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 2px solid #6366F1;
+}
+
+.shapes-container {
+    display: flex;
+    gap: 12px;
+}
+
+.shape {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+}
+
+.sphere { background: #8B5CF6; border-radius: 50%; }
+.cube { background: #3B82F6; transform: rotate(15deg); }
+.torus { background: #EC4899; }
+
+.font-specimen {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.specimen-lg { font-size: 2.5rem; font-weight: 800; color: #1E293B; }
+.specimen-sm { font-size: 1.2rem; color: #64748B; }
+
+/* --- TRENDING PRODUCTS --- */
+.trending-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+}
+
+.view-all-link {
+    color: var(--primary-purple);
+    text-decoration: none;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.product-card:hover {
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+}
+
+.product-image-container {
+    height: 200px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ui-bg { background: #EEF2FF; }
+.bg-3d { background: #F5F3FF; }
+.notion-bg { background: #F0FDF4; }
+
+.product-price {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--primary-purple);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+}
+
+.product-body {
+    padding: 24px;
+}
+
+.product-rating {
+    color: #EAB308;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.rating-num {
+    color: var(--text-dark-muted);
+    font-weight: 500;
+}
+
+.product-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark-primary);
+    margin-bottom: 12px;
+}
+
+.product-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tag {
+    background: #F1F5F9;
+    color: #64748B;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+}
+
+.product-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* --- ALL ACCESS MEMBERSHIP --- */
+.pricing-section {
+    padding-bottom: 60px;
+}
+
+/* Paste at the END of style.css, after deleting the unfinished .pricing-card rule */
+
+/* Match the mockup */
+.categories-section, .trending-section, .pricing-section, .reviews-section, .cta-section { background: #f8fafc; }
+.section { padding: 32px 0; }
+.categories-section .section-header, .reviews-section .section-header { text-align: left; margin-bottom: 20px; }
+.section-title { font-size: 1.5rem; }
+.trending-header { margin-bottom: 20px; }
+.category-card, .product-card { background: #fff; }
+.cat-info { text-align: left; }
+.product-card .btn-outline { color: var(--text-dark-primary); border-color: var(--border-light); }
+
+/* Product and category mockups (CSS placeholders) */
+.ui-mock-sm, .card-stack, .mockup-ui-card, .mockup-notion-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+}
+.ui-mock-sm { width: 60px; height: 70px; margin-left: 10px; }
+.card-stack { width: 100px; height: 80px; box-shadow: 8px -8px 0 #d1fae5, 0 8px 20px rgba(15, 23, 42, 0.15); }
+.mockup-ui-card, .mockup-notion-card { width: 60%; height: 120px; padding: 12px; }
+.mock-header, .mock-notion-header { height: 16px; width: 60%; border-radius: 4px; background: var(--primary-purple); }
+.mock-body, .mock-notion-content {
+    height: 64px;
+    margin-top: 12px;
+    background: repeating-linear-gradient(#e2e8f0 0 8px, transparent 8px 18px);
+}
+.mockup-3d-shapes { display: flex; gap: 20px; }
+.mock-shape-1, .mock-shape-2 { width: 70px; height: 70px; background: linear-gradient(135deg, #a78bfa, #3b82f6); }
+.mock-shape-1 { border-radius: 50%; }
+.mock-shape-2 { border-radius: 14px; transform: rotate(20deg); }
+
+/* Pricing */
+.pricing-card {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+}
+.pricing-info p, .plan-note { color: var(--text-dark-muted); margin: 8px 0 16px; font-size: 0.9rem; }
+.pricing-checklist { list-style: none; }
+.pricing-checklist li { display: flex; align-items: center; gap: 8px; }
+.check-icon { width: 16px; color: var(--primary-purple); }
+.pricing-action-box { padding: 20px; border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+.plan-meta { display: flex; justify-content: space-between; flex-wrap: wrap; font-weight: 800; }
+
+/* Reviews */
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.review-card { background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 16px; }
+.reviewer-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.stars { color: #eab308; }
+.review-text { font-size: 0.9rem; }
+
+/* Email signup */
+.cta-card {
+    text-align: center;
+    padding: 36px 24px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(120deg, #0f172a 50%, #3b1d6e);
+}
+.cta-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+.cta-form input {
+    width: min(280px, 100%);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid #475569;
+    background: #1e293b;
+    color: #fff;
+}
+
+/* Footer */
+.footer { background: #fff; color: var(--text-dark-primary); padding: 40px 0 24px; }
+.footer .logo { color: var(--text-dark-primary); }
+.footer-grid { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 24px; }
+.brand-tagline, .footer-links-col a, .social-icons a, .footer-bottom { color: var(--text-dark-muted); font-size: 0.85rem; }
+.footer-links-col { display: flex; flex-direction: column; gap: 6px; }
+.footer-links-col a { text-decoration: none; }
+.social-icons { display: flex; gap: 14px; margin-top: 12px; }
+.footer-bottom { border-top: 1px solid var(--border-light); margin-top: 24px; padding-top: 16px; }
+
+/* Tablet and phone */
+@media (max-width: 860px) {
+    .hero-grid, .pricing-card { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+    .hero-title { font-size: 2.4rem; }
+    .hero-ctas { flex-wrap: wrap; }
+    .products-grid { grid-template-columns: 1fr; }
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">ID</span>
+                <span class="logo-text">DIGITAL<span>VIBE</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="#categories">Products</a>
+                <a href="#categories">Templates</a>
+                <a href="#categories">Graphics</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#resources">Resources</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="#all-products" class="btn btn-primary btn-glow">Browse All</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1 class="hero-title">Elevate Your<br>Creative Workflow</h1>
+                <p class="hero-subtitle">Premium digital assets, UI kits, 3D design packs, and templates crafted for modern creators.</p>
+                
+                <div class="search-box">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" placeholder="Search templates, 3D assets, fonts...">
+                </div>
+
+                <div class="hero-ctas">
+                    <a href="#products" class="btn btn-purple">Explore Store</a>
+                    <a href="#demo" class="btn btn-outline">
+                        <i data-lucide="play" class="btn-icon"></i> Watch Demo
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-card-display">
+                    <div class="floating-wrapper">
+                        <!-- Badges -->
+                        <div class="badge badge-assets">
+                            <span class="badge-num">20+</span>
+                            <span class="badge-lbl">Assets</span>
+                        </div>
+                        <div class="badge badge-rating">
+                            <span class="badge-stars">★★★★</span>
+                            <span class="badge-lbl">4.3 Rated</span>
+                        </div>
+                        
+                        <!-- 3D Isometric visual simulation -->
+                        <div class="isometric-box main-box">
+                            <div class="box-inner">
+                                <span class="tag-3d">3D</span>
+                            </div>
+                        </div>
+                        <div class="isometric-card laptop-card">
+                            <div class="screen-preview"></div>
+                        </div>
+                        <div class="isometric-card ui-preview-card"></div>
+                        <div class="isometric-card tool-preview-card"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUSTED BY -->
+    <section class="partners-section">
+        <div class="container">
+            <p class="partners-title">TRUSTED BY 50,000+ CREATORS & TEAMS WORLDWIDE</p>
+            <div class="partners-logos">
+                <span class="partner-logo"><i data-lucide="layers"></i> stripe</span>
+                <span class="partner-logo"><i data-lucide="figma"></i> Figma</span>
+                <span class="partner-logo"><i data-lucide="file-text"></i> Notion</span>
+                <span class="partner-logo"><i data-lucide="sparkles"></i> Canva</span>
+                <span class="partner-logo"><i data-lucide="triangle"></i> Framer</span>
+                <span class="partner-logo"><i data-lucide="slack"></i> slack</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories" class="section categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Explore Categories</h2>
+                <p class="section-desc">Handcrafted resources across all creative disciplines</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="cat-preview cat-ui">
+                        <div class="preview-mock phone-mock"></div>
+                        <div class="preview-mock ui-mock-sm"></div>
+                    </div>
+                    <div class="cat-info">
+                        <h3>UI & UX Kits</h3>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="cat-preview cat-3d">
+                        <div class="shapes-container">
+                            <div class="shape sphere"></div>
+                            <div class="shape cube"></div>
+                            <div class="shape torus"></div>
+                        </div>
+                    </div>
+                    <div class="cat-info">
+                        <h3>3D Asset Libraries</h3>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="cat-preview cat-social">
+                        <div class="preview-mock card-stack"></div>
+                    </div>
+                    <div class="cat-info">
+                        <h3>Social Media & Notion</h3>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="cat-preview cat-fonts">
+                        <div class="font-specimen">
+                            <span class="specimen-lg">Aa</span>
+                            <span class="specimen-sm">Ag</span>
+                        </div>
+                    </div>
+                    <div class="cat-info">
+                        <h3>Fonts & Brand Assets</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRENDING PRODUCTS -->
+    <section id="products" class="section trending-section">
+        <div class="container">
+            <div class="trending-header">
+                <h2 class="section-title">Trending This Week</h2>
+                <a href="#all-products" class="view-all-link">View All <i data-lucide="arrow-right"></i></a>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image-container ui-bg">
+                        <div class="product-price">$19</div>
+                        <div class="mockup-ui-card">
+                            <div class="mock-header"></div>
+                            <div class="mock-body"></div>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-rating">★★★★★ <span class="rating-num">5.0</span></div>
+                        <h3 class="product-title">VibeUI Design System</h3>
+                        <div class="product-tags">
+                            <span class="tag">VibeUI</span>
+                            <span class="tag">Template</span>
+                            <span class="tag">System</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-purple btn-sm">Add to Cart</button>
+                            <button class="btn btn-outline btn-sm">Preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image-container bg-3d">
+                        <div class="product-price">$29</div>
+                        <div class="mockup-3d-shapes">
+                            <div class="mock-shape-1"></div>
+                            <div class="mock-shape-2"></div>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-rating">★★★★★ <span class="rating-num">5.0</span></div>
+                        <h3 class="product-title">Abstract 3D Shape Pack v2</h3>
+                        <div class="product-tags">
+                            <span class="tag">Vortex</span>
+                            <span class="tag">Design</span>
+                            <span class="tag">Feed</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-purple btn-sm">Add to Cart</button>
+                            <button class="btn btn-outline btn-sm">Preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image-container notion-bg">
+                        <div class="product-price">$49</div>
+                        <div class="mockup-notion-card">
+                            <div class="mock-notion-header"></div>
+                            <div class="mock-notion-content"></div>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-rating">★★★★★ <span class="rating-num">5.0</span></div>
+                        <h3 class="product-title">Creator Notion Workspace</h3>
+                        <div class="product-tags">
+                            <span class="tag">Marketing</span>
+                            <span class="tag">Planner</span>
+                            <span class="tag">Feeds</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-purple btn-sm">Add to Cart</button>
+                            <button class="btn btn-outline btn-sm">Preview</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALL-ACCESS MEMBERSHIP -->
+    <section id="pricing" class="section pricing-section">
+        <div class="container">
+            <div class="pricing-card">
+                <div class="pricing-info">
+                    <h3>Unlock Unlimited Downloads with All-Access Pass</h3>
+                    <p>Get access to our complete library of 10,000+ premium assets with a single annual subscription.</p>
+                    <ul class="pricing-checklist">
+                        <li><i data-lucide="check" class="check-icon"></i> Weekly fresh releases</li>
+                        <li><i data-lucide="check" class="check-icon"></i> Commercial license included</li>
+                        <li><i data-lucide="check" class="check-icon"></i> Lifetime access to purchased items</li>
+                    </ul>
+                </div>
+                <div class="pricing-action-box">
+                    <div class="plan-meta">
+                        <span class="plan-title">All-Access Pass</span>
+                        <span class="plan-price">$149<span class="term">/year</span></span>
+                    </div>
+                    <p class="plan-note">Get instant access to your full premium creative assets and kits.</p>
+                    <a href="#checkout" class="btn btn-purple btn-full">Get All-Access Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section reviews-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Creators Are Saying</h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="reviewer-header">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Sarah J." class="avatar">
+                        <div class="reviewer-meta">
+                            <h4>Sarah Jenkins</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Saved me hundreds of hours on my latest client project! Highly recommend."</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="reviewer-header">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Alex R." class="avatar">
+                        <div class="reviewer-meta">
+                            <h4>Alex Rivera</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"The quality of the 3D assets is unmatched. Clean meshes and textures."</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="reviewer-header">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Elena R." class="avatar">
+                        <div class="reviewer-meta">
+                            <h4>Elena Rostova</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Absolutely incredible value. The design systems alone are worth 10x."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <h2>Ready to upgrade your workflow?</h2>
+                <p>Get 10 free assets delivered to your inbox instantly.</p>
+                <form class="cta-form" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn-purple">Get Free Assets</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-icon">ID</span>
+                    <span class="logo-text">DIGITAL<span>VIBE</span></span>
+                </a>
+                <p class="brand-tagline">Premium digital assets, UI kits, templates, and resources crafted for modern creators.</p>
+                <div class="social-icons">
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                    <a href="#"><i data-lucide="dribbble"></i></a>
+                    <a href="#"><i data-lucide="figma"></i></a>
+                    <a href="#"><i data-lucide="youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Products</h4>
+                <a href="#">UI Kits</a>
+                <a href="#">3D Assets</a>
+                <a href="#">Templates</a>
+                <a href="#">Graphics</a>
+                <a href="#">Fonts</a>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Resources</h4>
+                <a href="#">Figma</a>
+                <a href="#">Documentation</a>
+                <a href="#">Freebies</a>
+                <a href="#">Blog</a>
+                <a href="#">Tutorials</a>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Partner Program</a>
+                <a href="#">Contact</a>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Legal</h4>
+                <a href="#">License Terms</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Refund Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 DIGITALVIBE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

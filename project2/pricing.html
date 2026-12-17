@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone Pricing</title>
+    <style>
+        :root {
+  --lime: #9cf000;
+  --dark: #141414;
+  --panel: #242424;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--dark);
+  color: white;
+  line-height: 1.6;
+}
+img { max-width: 100%; }
+a { color: white; text-decoration: none; }
+.wrap { max-width: 1100px; margin: auto; padding: 60px 20px; }
+
+.nav, .nav nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.nav { justify-content: space-between; padding: 15px 5%; }
+.logo { font-size: 24px; font-weight: bold; }
+
+.btn {
+  display: inline-block;
+  background: var(--lime);
+  color: black;
+  font-weight: bold;
+  padding: 10px 20px;
+}
+
+/* Background photos */
+.banner, .trainers {
+  background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+    url("images/banner.jpg") center/cover;
+  padding: 90px 8%;
+}
+.banner { text-align: center; }
+.trainers {
+  background-image: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+    url("images/trainer.jpg");
+}
+.trainers div { max-width: 450px; }
+.trainers p { margin: 15px 0; }
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  align-items: center;
+}
+
+.grid { display: grid; gap: 20px; }
+.three { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+.card { background: var(--panel); padding-bottom: 25px; }
+.price { background: var(--lime); color: black; padding: 20px; }
+.price strong { font-size: 36px; }
+.card .ticks { padding: 20px; }
+.card .btn { margin-left: 20px; }
+
+.ticks { list-style: none; }
+.ticks li { padding: 6px 0; }
+.ticks li::before { content: "✓ "; color: var(--lime); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  background: var(--lime);
+  color: black;
+  text-align: center;
+  padding: 30px;
+}
+.stats strong { display: block; font-size: 36px; }
+
+.faq h2 { text-align: center; margin-bottom: 30px; }
+details { background: var(--panel); margin-bottom: 10px; }
+summary { padding: 15px; cursor: pointer; font-weight: bold; }
+details[open] summary { background: var(--lime); color: black; }
+details p { padding: 15px; }
+@media (max-width: 600px) {
+  .wrap { padding: 36px 16px; }
+  .banner, .trainers { padding: 50px 5%; }
+  .stats { padding: 24px 16px; gap: 16px; }
+  .card .btn { margin-left: 20px; }
+}
+    </style>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="logo" href="index.html">FitZone</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a class="btn" href="#plans">Get started</a>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <h1>Pricing Plan</h1>
+    <p>Membership plans for every fitness level</p>
+  </section>
+
+  <section class="wrap intro">
+    <h2>Clear pricing for gym and training access</h2>
+    <img src="images/class.jpg" alt="Members training in a class">
+    <ul class="ticks">
+      <li>Expert trainers</li>
+      <li>Group classes</li>
+      <li>Friendly community</li>
+    </ul>
+  </section>
+
+  <section class="wrap grid three" id="plans">
+    <article class="card">
+      <div class="price"><h3>Basic</h3><strong>$49</strong> / month</div>
+      <ul class="ticks">
+        <li>Gym equipment</li>
+        <li>Lockers and showers</li>
+        <li>Fitness app</li>
+      </ul>
+      <a class="btn" href="#">Choose Basic</a>
+    </article>
+
+    <article class="card">
+      <div class="price"><h3>Premium</h3><strong>$99</strong> / month</div>
+      <ul class="ticks">
+        <li>Everything in Basic</li>
+        <li>Group classes</li>
+        <li>Nutrition guidance</li>
+      </ul>
+      <a class="btn" href="#">Choose Premium</a>
+    </article>
+
+    <article class="card">
+      <div class="price"><h3>Expert</h3><strong>$199</strong> / month</div>
+      <ul class="ticks">
+        <li>Everything in Premium</li>
+        <li>Personal trainer sessions</li>
+        <li>Member events</li>
+      </ul>
+      <a class="btn" href="#">Choose Expert</a>
+    </article>
+  </section>
+
+  <section class="trainers">
+    <div>
+      <h2>Your fitness journey starts with our trainers</h2>
+      <p>Get a plan and coaching that match your goals.</p>
+      <a class="btn" href="index.html">Discover more</a>
+    </div>
+  </section>
+
+  <!-- Sample numbers: replace with the gym's real ones -->
+  <section class="stats">
+    <div><strong>500+</strong>Members</div>
+    <div><strong>12</strong>Trainers</div>
+    <div><strong>30</strong>Weekly classes</div>
+    <div><strong>4.7</strong>Review score</div>
+  </section>
+
+  <section class="wrap faq">
+    <h2>Got questions?</h2>
+    <details open>
+      <summary>Can I cancel any time?</summary>
+      <p>Add the gym's cancellation rule here.</p>
+    </details>
+    <details>
+      <summary>Do I need experience?</summary>
+      <p>No. Our trainers help beginners get started.</p>
+    </details>
+    <details>
+      <summary>Can I change my plan?</summary>
+      <p>Add how members upgrade or downgrade here.</p>
+    </details>
+  </section>
+
+</body>
+</html>

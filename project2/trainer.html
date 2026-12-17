@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone Trainers</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0b0b0d; color: #fff; font-family: Arial, sans-serif; line-height: 1.5; }
+    header.nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 20px 8%; }
+    .logo { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 24px; font-weight: bold; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 20px; }
+    nav a { color: #fff; text-decoration: none; }
+    nav a:hover, nav a.active { color: #9cf000; }
+    section { max-width: 960px; margin: auto; padding: 40px 20px; }
+    .label, h2 b, .role { color: #9cf000; font-weight: 700; }
+    h2 { font-size: 36px; line-height: 1.2; margin: 10px 0; font-style: italic; }
+    h2 b { display: block; }
+    .intro { color: #aaa; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: #151518; border-radius: 16px; padding: 14px; }
+    .card img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: top; border-radius: 12px; }
+    h3 { font-size: 18px; margin-top: 12px; }
+    .role { font-size: 14px; margin-top: 2px; }
+    .exp { color: #888; font-size: 13px; margin-top: 6px; }
+    .bio { color: #bbb; font-size: 14px; margin-top: 8px; }
+    .specialty { color: #ddd; font-size: 13px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #26262b; }
+    .specialty span { color: #9cf000; font-weight: 600; }
+    @media (max-width: 600px) {
+      header.nav { padding: 16px 5%; }
+      nav { gap: 14px; width: 100%; }
+      section { padding: 24px 16px; }
+      h2 { font-size: 28px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9cf000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dumbbell preview-icon"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg> FitZone</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="classes.html">Classes</a>
+      <a href="trainer.html" class="active">Trainers</a>
+    </nav>
+  </header>
+
+  <section>
+    <p class="label">OUR TEAM</p>
+    <h2>Meet Our Expert <b>Trainers</b></h2>
+    <p class="intro">The people behind your transformation.</p>
+
+    <div class="grid">
+      <div class="card">
+        <img src="images/alex.png" alt="Alex Carter">
+        <h3>Alex Carter</h3>
+        <p class="role">Strength Coach</p>
+        <p class="exp">8+ Years Experience · NSCA-CSCS Certified</p>
+        <p class="bio">Former collegiate powerlifter who builds structured strength and hypertrophy programs tailored to beginners and seasoned lifters alike.</p>
+        <p class="specialty"><span>Focus:</span> Powerlifting, Hypertrophy, Form Mechanics</p>
+      </div>
+
+      <div class="card">
+        <img src="images/mia.png" alt="Mia Johnson">
+        <h3>Mia Johnson</h3>
+        <p class="role">Yoga Trainer</p>
+        <p class="exp">6+ Years Experience · RYT-500 Certified</p>
+        <p class="bio">Combines vinyasa flow, breathwork, and mobility drills to help members recover faster, reduce stress, and move pain-free.</p>
+        <p class="specialty"><span>Focus:</span> Vinyasa Yoga, Mobility, Core Stability</p>
+      </div>
+
+      <div class="card">
+        <img src="images/david.png" alt="David Kim">
+        <h3>David Kim</h3>
+        <p class="role">Cardio Specialist</p>
+        <p class="exp">7+ Years Experience · ACE-CPT &amp; HIIT Coach</p>
+        <p class="bio">Marathon runner and conditioning coach focused on boosting aerobic capacity, fat loss, and high-energy group interval sessions.</p>
+        <p class="specialty"><span>Focus:</span> HIIT, Endurance Running, Metabolic Conditioning</p>
+      </div>
+
+      <div class="card">
+        <img src="images/sophia.png" alt="Sophia Davis">
+        <h3>Sophia Davis</h3>
+        <p class="role">Fitness Coach</p>
+        <p class="exp">5+ Years Experience · NASM-CPT &amp; Nutrition Coach</p>
+        <p class="bio">Guides busy professionals through sustainable workout routines, boxing conditioning, and practical everyday nutrition habits.</p>
+        <p class="specialty"><span>Focus:</span> Functional Training, Boxing, Lifestyle Coaching</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
